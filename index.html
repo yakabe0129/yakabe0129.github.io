@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sleep Calendar Sync</title>
+<title>個人用アプリ | yakabe0129</title>
 <style>
   body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.8; color: #222; }
   h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
   a { color: #0b57d0; }
 </style>
 </head>
 <body>
-<h1>Sleep Calendar Sync</h1>
-<p>Sleep Calendar Sync は、個人利用のための小さなアプリケーションです。Google Health API から本人の睡眠データを読み取り、本人の Google カレンダーに「睡眠時間」の予定として自動で記録します。</p>
-<h2>機能</h2>
+<h1>個人用アプリ</h1>
+<p>このサイトは、開発者個人が自分自身の利用のためだけに運用する小さなアプリケーション（主に Google Apps Script 上で動作するもの）のホームページです。各アプリの OAuth 同意画面から、ホームページおよびプライバシーポリシーとして参照されます。同じ趣旨の個人用アプリを追加する際も、このサイトを共通で使用します。</p>
+
+<h2>Sleep Calendar Sync</h2>
+<p>Sleep Calendar Sync は、Google Health API から本人の睡眠データを読み取り、本人の Google カレンダーに「睡眠時間」の予定として自動で記録する個人用アプリケーションです。</p>
 <ul>
   <li>Google Health API（睡眠データの読み取り専用）から睡眠セッションを取得します。</li>
   <li>取得した睡眠の開始・終了時刻を、本人の Google カレンダーに予定として登録します。</li>
   <li>Google Apps Script 上で定期的に動作します。</li>
 </ul>
+
 <h2>データの取り扱い</h2>
-<p>取得したデータは本人の Google カレンダーへの記録のみに使用し、第三者への提供や販売は行いません。詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+<p>各アプリが取得したデータは、本人の Google サービス（カレンダー等）への記録のみに使用し、第三者への提供や販売は行いません。詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+
 <h2>お問い合わせ</h2>
 <p>yakabe0129@gmail.com</p>
 </body>
