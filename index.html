@@ -5,28 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>個人用アプリ | yakabe0129</title>
 <style>
-  body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.8; color: #222; }
-  h1 { font-size: 1.6rem; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; }
-  a { color: #0b57d0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #e8e8e8;
+    font-family: "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Arial, sans-serif;
+    font-weight: 300;
+    line-height: 2;
+    -webkit-font-smoothing: antialiased;
+  }
+  #bg { position: fixed; inset: 0; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+  .hero {
+    min-height: 72vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .mark { width: 120px; height: 120px; margin-bottom: 2.5rem; opacity: .9; }
+  .hero h1 {
+    margin: 0; font-size: 2.4rem; font-weight: 100;
+    letter-spacing: .18em; color: #f5f5f5;
+  }
+  .hero .sub {
+    margin-top: 1.2rem; font-size: .72rem;
+    letter-spacing: .42em; text-transform: uppercase; color: #bdbdbd;
+  }
+  section { border-top: 1px solid rgba(255,255,255,.14); padding: 3rem 0 1rem; }
+  .label {
+    font-size: .68rem; letter-spacing: .38em;
+    text-transform: uppercase; color: #9a9a9a; margin: 0 0 1.4rem;
+  }
+  h2 { font-size: 1.45rem; font-weight: 200; letter-spacing: .08em; margin: 0 0 1rem; color: #f2f2f2; }
+  p { margin: 0 0 1.2rem; font-size: .95rem; color: #d6d6d6; }
+  ul { margin: 0 0 1.2rem; padding-left: 1.2rem; font-size: .95rem; color: #d6d6d6; }
+  li { margin-bottom: .4rem; }
+  a { color: #f2f2f2; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 1px; }
+  a:hover { border-bottom-color: #fff; }
+  footer { border-top: 1px solid rgba(255,255,255,.14); padding-top: 2rem; font-size: .8rem; color: #8a8a8a; letter-spacing: .12em; }
 </style>
 </head>
 <body>
-<h1>個人用アプリ</h1>
-<p>このサイトは、開発者個人が自分自身の利用のためだけに運用する小さなアプリケーション（主に Google Apps Script 上で動作するもの）のホームページです。各アプリの OAuth 同意画面から、ホームページおよびプライバシーポリシーとして参照されます。同じ趣旨の個人用アプリを追加する際も、このサイトを共通で使用します。</p>
+<canvas id="bg"></canvas>
+<main>
+  <div class="hero">
+    <svg class="mark" viewBox="0 0 120 120" fill="none" stroke="#f2f2f2" stroke-width="1">
+      <circle cx="60" cy="60" r="52" stroke-dasharray="300 27" transform="rotate(90 60 60)"/>
+      <line x1="60" y1="8" x2="60" y2="60"/>
+      <circle cx="60" cy="60" r="1.6" fill="#f2f2f2" stroke="none"/>
+    </svg>
+    <h1>個人用アプリ</h1>
+    <p class="sub">Personal Apps</p>
+  </div>
 
-<h2>Sleep Calendar Sync</h2>
-<p>Sleep Calendar Sync は、Google Health API から本人の睡眠データを読み取り、本人の Google カレンダーに「睡眠時間」の予定として自動で記録する個人用アプリケーションです。</p>
-<ul>
-  <li>Google Health API（睡眠データの読み取り専用）から睡眠セッションを取得します。</li>
-  <li>取得した睡眠の開始・終了時刻を、本人の Google カレンダーに予定として登録します。</li>
-  <li>Google Apps Script 上で定期的に動作します。</li>
-</ul>
+  <section>
+    <p class="label">About</p>
+    <p>このサイトは、開発者個人が自分自身の利用のためだけに運用する小さなアプリケーション（主に Google Apps Script 上で動作するもの）のホームページです。各アプリの OAuth 同意画面から、ホームページおよびプライバシーポリシーとして参照されます。同じ趣旨の個人用アプリを追加する際も、このサイトを共通で使用します。</p>
+  </section>
 
-<h2>データの取り扱い</h2>
-<p>各アプリが取得したデータは、本人の Google サービス（カレンダー等）への記録のみに使用し、第三者への提供や販売は行いません。詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+  <section>
+    <p class="label">Apps</p>
+    <h2>Sleep Calendar Sync</h2>
+    <p>Google Health API から本人の睡眠データを読み取り、本人の Google カレンダーに「睡眠時間」の予定として自動で記録する個人用アプリケーションです。</p>
+    <ul>
+      <li>Google Health API（睡眠データの読み取り専用）から睡眠セッションを取得します。</li>
+      <li>取得した睡眠の開始・終了時刻を、本人の Google カレンダーに予定として登録します。</li>
+      <li>Google Apps Script 上で定期的に動作します。</li>
+    </ul>
+  </section>
 
-<h2>お問い合わせ</h2>
-<p>yakabe0129@gmail.com</p>
+  <section>
+    <p class="label">Data</p>
+    <p>各アプリが取得したデータは、本人の Google サービス（カレンダー等）への記録のみに使用し、第三者への提供や販売は行いません。詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p>
+  </section>
+
+  <footer>
+    <p class="label">Contact</p>
+    <p>yakabe0129@gmail.com</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var c = document.getElementById('bg'), x = c.getContext('2d'), W, H, pts = [];
+  function resize() {
+    W = c.width = innerWidth; H = c.height = innerHeight;
+    var n = Math.min(90, Math.floor(W * H / 22000));
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25
+    });
+  }
+  function tick() {
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      x.beginPath(); x.arc(p.x, p.y, 1.1, 0, 6.283);
+      x.fillStyle = 'rgba(255,255,255,.4)'; x.fill();
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+        if (d < 15000) {
+          x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y);
+          x.strokeStyle = 'rgba(255,255,255,' + (0.16 * (1 - d / 15000)) + ')';
+          x.lineWidth = .6; x.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize);
+  resize(); tick();
+})();
+</script>
 </body>
 </html>
